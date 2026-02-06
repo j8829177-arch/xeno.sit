@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>XENO</title>
+
+<style>
+body{
+    margin:0;
+    background:#0b0b0b;
+    font-family:Arial,Helvetica,sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:950px;
+    background:#141414;
+    border-radius:22px;
+    box-shadow:0 0 40px rgba(255,255,255,.05);
+    overflow:hidden;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+    border-bottom:1px solid #222;
+}
+
+.tabs{
+    display:flex;
+    background:#101010;
+}
+
+.tab{
+    flex:1;
+    padding:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tab:hover{
+    background:#1b1b1b;
+}
+
+.tab.active{
+    background:white;
+    color:black;
+    font-weight:bold;
+}
+
+.content{
+    display:none;
+    padding:25px;
+}
+
+.content.active{
+    display:block;
+}
+
+textarea{
+    width:100%;
+    height:130px;
+    background:#0a0a0a;
+    border:1px solid #333;
+    border-radius:14px;
+    color:white;
+    padding:15px;
+    resize:none;
+    font-family:monospace;
+    margin-bottom:10px;
+}
+
+button{
+    padding:10px 14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-white{
+    background:white;
+    color:black;
+}
+
+.btn-dark{
+    background:#222;
+    color:white;
+    border:1px solid #444;
+}
+
+.executores a{
+    display:block;
+    padding:12px;
+    margin-bottom:10px;
+    background:#0c0c0c;
+    border-radius:12px;
+    color:white;
+    text-decoration:none;
+    border:1px solid #333;
+}
+
+.executores a:hover{
+    background:white;
+    color:black;
+}
+
+.section{
+    margin-bottom:25px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>XENO</header>
+
+<div class="tabs">
+    <div class="tab active" onclick="openTab(0)">Executores</div>
+    <div class="tab" onclick="openTab(1)">Script</div>
+    <div class="tab" onclick="openTab(2)">Obfuscador</div>
+    <div class="tab" onclick="openTab(3)">Pastebin</div>
+    <div class="tab" onclick="openTab(4)">Sobre</div>
+</div>
+
+<!-- EXECUTORES -->
+<div class="content active executores">
+    <h3>PC</h3>
+    <a href="https://www.xeno.onl/download" target="_blank">XENO</a>
+    <a href="https://wearedevs.net/d/Solara" target="_blank">SOLARA</a>
+    <a href="https://wearedevs.net/d/Bunni" target="_blank">BUNNI</a>
+
+    <h3>PC & MOBILE</h3>
+    <a href="https://wearedevs.net/d/Ronix" target="_blank">RONIX</a>
+
+    <h3>MOBILE</h3>
+    <a href="https://deltaexecutr.com.br/" target="_blank">DELTA</a>
+    <a href="https://fluxus.team/" target="_blank">FLUXUS</a>
+</div>
+
+<!-- SCRIPT -->
+<div class="content">
+
+    <div class="section">
+        <h3>Infinite Yield</h3>
+        <textarea id="iy" readonly>
+loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+        </textarea>
+        <button class="btn-white" onclick="copy('iy')">COPIAR</button>
+    </div>
+
+    <div class="section">
+        <h3>Miranda</h3>
+        <textarea id="miranda" readonly>
+loadstring(game:HttpGet("https://pastefy.app/JJVhs3rK/raw"))()
+        </textarea>
+        <button class="btn-white" onclick="copy('miranda')">COPIAR</button>
+    </div>
+
+</div>
+
+<!-- OBFUSCADOR -->
+<div class="content">
+
+    <div class="section">
+        <h3>Script do Obfuscador</h3>
+        <textarea id="source" placeholder="Cole o script Lua aqui..."></textarea>
+        <button class="btn-white" onclick="obfuscate()">OFUSCAR</button>
+        <button class="btn-dark" onclick="copy('source')">COPIAR</button>
+    </div>
+
+    <div class="section">
+        <h3>Script Ofuscado</h3>
+        <textarea id="result" readonly placeholder="Resultado aparece aqui..."></textarea>
+        <button class="btn-dark" onclick="copy('result')">COPIAR</button>
+    </div>
+
+</div>
+
+<!-- PASTEBIN -->
+<div class="content">
+
+    <div class="section">
+        <h3>Script Lua</h3>
+        <textarea id="pasteSource" placeholder="Cole seu script Lua aqui..."></textarea>
+        <button class="btn-white" onclick="generatePaste()">GERAR PASTEBIN</button>
+    </div>
+
+    <div class="section">
+        <h3>Loader (estilo Pastebin)</h3>
+        <textarea id="pasteLoader" readonly></textarea>
+        <button class="btn-dark" onclick="copy('pasteLoader')">COPIAR</button>
+    </div>
+
+</div>
+
+<!-- SOBRE -->
+<div class="content">
+    <h3>Sobre</h3>
+    <p>
+        XENO é um projeto focado em scripts, executores e ferramentas
+        para Roblox, com visual limpo, escuro e profissional.
+    </p>
+</div>
+
+</div>
+
+<script>
+function openTab(i){
+    document.querySelectorAll('.tab').forEach((t,n)=>{
+        t.classList.toggle('active', n===i)
+    })
+    document.querySelectorAll('.content').forEach((c,n)=>{
+        c.classList.toggle('active', n===i)
+    })
+}
+
+function obfuscate(){
+    let code = document.getElementById("source").value
+    if(!code) return
+
+    let bytes=[]
+    for(let i=0;i<code.length;i++){
+        bytes.push(code.charCodeAt(i))
+    }
+
+    let final =
+`local _a={${bytes.join(",")}}
+local _b=""
+for i=1,#_a do
+    _b=_b..string.char(_a[i])
+end
+loadstring(_b)()`
+
+    document.getElementById("result").value = final
+}
+
+function copy(id){
+    let el = document.getElementById(id)
+    el.select()
+    document.execCommand("copy")
+    alert("Copiado!")
+}
+
+// ====== PASTEBIN FAKE ======
+const fakePasteDB = {}
+
+function generatePaste(){
+    let code = document.getElementById("pasteSource").value
+    if(!code){
+        alert("Cole um script primeiro!")
+        return
+    }
+
+    let id = Math.random().toString(36).substring(2,10)
+    fakePasteDB[id] = code
+
+    let loader =
+`loadstring(game:HttpGet("https://xeno.onl/paste/${id}/raw"))()`
+
+    document.getElementById("pasteLoader").value = loader
+}
+</script>
+
+</body>
+</html>
